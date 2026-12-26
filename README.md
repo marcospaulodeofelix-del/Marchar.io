@@ -1,11 +1,17 @@
 # Marchar.io
 
-Projeto em desenvolvimento.
+Landing page estática do Marchar.io.
 
-## Status
+## Executar localmente
 
-Este repositório foi criado e está pronto para receber a primeira implementação.
+Abra `index.html` diretamente no navegador ou use um servidor estático:
 
-## Como começar
+```bash
+python3 -m http.server 4173
+```
 
-Adicione aqui as instruções de instalação, configuração e execução assim que o projeto estiver definido.
+Depois acesse `http://localhost:4173`.
+
+## Implantação
+
+As alterações enviadas para `main` são publicadas automaticamente no GitHub Pages pelo workflow `.github/workflows/pages.yml`.
