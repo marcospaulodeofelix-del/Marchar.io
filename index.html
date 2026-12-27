@@ -25,7 +25,7 @@
         <a href="#recursos">Recursos</a>
         <a href="#planos">Planos</a>
       </nav>
-      <a class="nav-action" href="#contato">Começar agora</a>
+      <button class="nav-action" type="button" data-open-checkout>Começar agora</button>
     </header>
 
     <main>
@@ -38,7 +38,7 @@
             Tudo alinhado para avançar com clareza.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="#contato">Criar meu espaço <span>→</span></a>
+            <button class="button primary" type="button" data-open-checkout>Criar meu espaço <span>→</span></button>
             <a class="button secondary" href="#produto"><span class="play">▶</span> Ver como funciona</a>
           </div>
           <div class="proof">
@@ -121,14 +121,51 @@
         <article><span>03</span><h2>Equipe conectada</h2><p>Mantenha decisões e atividades alinhadas em um só lugar.</p></article>
       </section>
 
+      <section class="plans shell" id="planos">
+        <article>
+          <small>Essencial</small>
+          <h2>Organize suas campanhas</h2>
+          <button type="button" class="button primary" data-open-checkout>Escolher plano <span>→</span></button>
+        </article>
+        <article>
+          <small>Equipe</small>
+          <h2>Alinhe todos os responsáveis</h2>
+          <button type="button" class="button primary" data-open-checkout>Escolher plano <span>→</span></button>
+        </article>
+        <article>
+          <small>Operação</small>
+          <h2>Centralize a operação completa</h2>
+          <button type="button" class="button primary" data-open-checkout>Escolher plano <span>→</span></button>
+        </article>
+      </section>
+
       <section class="cta shell" id="contato">
         <div>
           <p class="eyebrow"><span></span> Comece hoje</p>
           <h2>Seu próximo passo começa aqui.</h2>
         </div>
-        <a class="button primary" href="mailto:contato@marchar.io">Falar com a equipe <span>→</span></a>
+        <button class="button primary" type="button" data-open-checkout>Pagar via Pix <span>→</span></button>
       </section>
     </main>
+
+    <dialog class="checkout" id="checkout">
+      <form method="dialog" class="checkout-card">
+        <button class="checkout-close" value="cancel" aria-label="Fechar">×</button>
+        <p class="eyebrow"><span></span> Pagamento Pix</p>
+        <h2>Complete seu pagamento</h2>
+        <label>
+          Valor
+          <span class="money-field"><b>R$</b><input id="payment-amount" name="amount" type="number" min="1" step="0.01" value="49.90" inputmode="decimal" /></span>
+        </label>
+        <label>
+          Sua chave Pix
+          <span class="pix-key">369.003.288-14</span>
+        </label>
+        <button class="button primary" id="copy-pix" type="button">Copiar chave Pix <span>→</span></button>
+        <p class="payment-status" id="payment-status" role="status" aria-live="polite"></p>
+        <p class="payment-note">Envie o Pix no aplicativo Nubank com o valor informado e aguarde a confirmação do vendedor.</p>
+      </form>
+    </dialog>
 
     <script src="./script.js"></script>
   </body>

@@ -78,8 +78,11 @@ a { color: inherit; text-decoration: none; }
   padding: 13px 18px;
   border: 1px solid var(--ink);
   border-radius: 8px;
+  font-family: inherit;
   font-size: 13px;
   font-weight: 800;
+  background: transparent;
+  cursor: pointer;
   transition: 180ms ease;
 }
 
@@ -294,6 +297,64 @@ a { color: inherit; text-decoration: none; }
 }
 .cta h2 { margin: 0; font-family: Georgia, serif; font-size: 44px; letter-spacing: -2px; }
 
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-block: 40px;
+}
+.plans article {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.45);
+}
+.plans article small { color: #398158; font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; }
+.plans article h2 { margin: 20px 0 auto; font-family: Georgia, serif; font-size: 24px; }
+.plans .button { width: 100%; margin-top: 24px; }
+
+.button { border: 0; cursor: pointer; font-family: inherit; }
+.checkout {
+  width: min(440px, calc(100% - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+}
+.checkout::backdrop { background: rgba(11,23,17,0.58); backdrop-filter: blur(5px); }
+.checkout-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 34px;
+  border-radius: 16px;
+  background: var(--cream);
+}
+.checkout-card h2 { margin: 0 0 8px; font-family: Georgia, serif; font-size: 34px; }
+.checkout-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  font-size: 22px;
+}
+.checkout-card label { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 800; }
+.money-field { display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: white; }
+.money-field input { width: 100%; border: 0; outline: 0; background: transparent; font: inherit; font-size: 18px; }
+.pix-key { height: 52px; display: flex; align-items: center; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: white; font-size: 16px; letter-spacing: 0.5px; }
+.payment-status { min-height: 20px; margin: 0; color: #398158; font-size: 13px; font-weight: 800; }
+.payment-note { margin: 0; color: #667169; font-size: 12px; line-height: 1.5; }
+
 @media (max-width: 980px) {
   .nav { grid-template-columns: 1fr auto; }
   .nav-links { display: none; }
@@ -324,6 +385,7 @@ a { color: inherit; text-decoration: none; }
   .floating-card { display: none; }
   .features { grid-template-columns: 1fr; }
   .features article { min-height: 160px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .plans { grid-template-columns: 1fr; }
   .cta { min-height: 260px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 28px; }
   .cta h2 { font-size: 38px; }
 }
